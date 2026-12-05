@@ -169,7 +169,7 @@ The diff already shows that. The message should explain *why* (e.g., "Numeric co
 ### Standard PR flow
 ```bash
 git fetch
-git switch -c feat/my-feature origin/main
+git switch --no-track -c feat/my-feature origin/main
 # ... edits ...
 git add <files>
 git commit -m "feat: add my feature"

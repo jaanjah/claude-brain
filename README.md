@@ -5,7 +5,7 @@ Personal Claude Code configuration that applies globally to all projects. Contai
 ## What's in here
 
 ```
-CLAUDE.md              # Global instructions (stack, style, security, git)
+CLAUDE.md              # Global context Claude can't infer (stack, infra, preferences)
 rules/                 # Always-on guardrails (loaded every session)
   ├── git-workflow.md  # Conventional commits, trunk-based dev, SSH signing
   ├── security.md      # Secret management, supply chain, container hardening

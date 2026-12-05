@@ -24,7 +24,7 @@ Types:
 
 ## Branch + merge strategy (trunk-based)
 - **Never commit directly to main** — always feature branch
-- Branch from `origin/main` (`git fetch && git switch -c <branch> origin/main`), never from whatever happens to be checked out
+- Branch from `origin/main` (`git fetch && git switch --no-track -c <branch> origin/main`, then `git push -u origin <branch>` on the first push), never from whatever happens to be checked out
 - Finish every branch in the same session: push it and open a PR. Jaan merges. A branch that is committed or deployed but not merged is unfinished work
 - Always check `git branch --show-current` before any edit
 - Branch names: `feat/desc`, `fix/desc`, `chore/desc`, `docs/desc`, `refactor/desc`
