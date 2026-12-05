@@ -21,3 +21,4 @@ Always use strict TypeScript:
 - Zod schemas for all external input (API requests, env vars, config files)
 - Named exports only, no default exports, no barrel files
 - Always use `node:` prefix for Node built-ins
+- Async/await over raw promise chains
