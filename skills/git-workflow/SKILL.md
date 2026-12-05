@@ -160,17 +160,16 @@ The diff already shows that. The message should explain *why* (e.g., "Numeric co
 - **Never commit directly to `main`** — always a feature branch.
 - Always check `git branch --show-current` before any edit.
 - Short-lived branches: `feat/desc`, `fix/desc`, `chore/desc`, `docs/desc`, `refactor/desc`.
-- Merge style — pick to **preserve granular Conventional Commits**:
-  - `--merge` (merge commit): default; keeps every commit, adds a merge node.
-  - `--rebase` (linear history): keeps every commit, no merge node — preferred for clean `git log --oneline`.
-  - `--squash`: only for WIP-heavy PRs where intermediate commits are noise. Squashing **destroys per-commit conventional-commit metadata**, which release tooling (semantic-release, release-please, changesets) reads.
+- Merge with `--merge` (merge commit) only: it keeps every commit and adds a merge node.
+  - Never `--rebase`: it rewrites the PR's commits on merge.
+  - Never `--squash`: it **destroys per-commit conventional-commit metadata**, which release tooling (semantic-release, release-please, changesets) reads.
 - Delete branches immediately after merge.
 - Never force-push to `main`.
 
 ### Standard PR flow
 ```bash
-git checkout main && git pull
-git checkout -b feat/my-feature
+git fetch
+git switch -c feat/my-feature origin/main
 # ... edits ...
 git add <files>
 git commit -m "feat: add my feature"

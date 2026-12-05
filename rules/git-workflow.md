@@ -8,7 +8,7 @@ Types:
 - `chore`, `docs`, `refactor`, `test`, `ci`, `perf`, `build`, `style`
 - Breaking change: trailing `!` before colon **or** `BREAKING CHANGE:` footer (→ MAJOR)
 
-## Subject line (Chris Beams' rules — non-negotiable)
+## Subject line (Chris Beams' rules)
 - Imperative mood: "Add X", "Fix Y" — never "Added", "Fixes", "Fixing"
   - Test: "If applied, this commit will ___" must read naturally
 - ≤ 50 characters (hard cap 72; GitHub truncates beyond that)
@@ -24,6 +24,8 @@ Types:
 
 ## Branch + merge strategy (trunk-based)
 - **Never commit directly to main** — always feature branch
+- Branch from `origin/main` (`git fetch && git switch -c <branch> origin/main`), never from whatever happens to be checked out
+- Finish every branch in the same session: push it and open a PR. Jaan merges. A branch that is committed or deployed but not merged is unfinished work
 - Always check `git branch --show-current` before any edit
 - Branch names: `feat/desc`, `fix/desc`, `chore/desc`, `docs/desc`, `refactor/desc`
 - Always merge with `--merge` (merge commit). Never `--rebase`, never `--squash`. Granular Conventional Commits stay intact. Delete branch after merge.
