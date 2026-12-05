@@ -13,7 +13,7 @@ paths:
 Always use strict TypeScript:
 - `"strict": true` and `"noUncheckedIndexedAccess": true` in tsconfig
 - No `any` — use `unknown` and narrow it
-- Explicit return types on all exported functions
+- Explicit return types on all functions
 - Prefer `interface` for object shapes, `type` for unions/intersections
 - `as const` objects over enums
 - `satisfies` for type-safe value validation without widening

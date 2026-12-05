@@ -10,3 +10,8 @@
 - Prefer read-only DB connections where writes aren't needed
 - Containers must run rootless with `NoNewPrivileges=true` and `DropCapability=ALL`
 - Use `ignore-scripts=true` in `.npmrc` to block supply-chain install scripts
+- Credentials for MCP servers and CLI tools never go literally into `~/.claude.json` or any config file; feed them from environment variables backed by the keyring (KWallet)
+- Prefer a CLI (`gh`, `hcloud`, `fj`) over an MCP server; add an MCP server only when no CLI covers the job
+- Vet skills and plugins before installing: official marketplace first, scan anything else with SkillSpector, and pin with a lockfile (`npx skills --frozen-lockfile`)
+- No subscription-relay tools or forks of the leaked Claude Code source; a Claude subscription is only used through official clients, anything else uses an API key
+- The never-rules (secrets, commits on main, force pushes, sandbox) are enforced by managed settings from nixos-config `modules/claude-code`; when one blocks a command, fix the cause instead of working around it
