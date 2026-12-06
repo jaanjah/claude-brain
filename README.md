@@ -11,9 +11,12 @@ rules/                 # Always-on guardrails (loaded every session)
   ├── security.md      # Secret management, supply chain, container hardening
   └── typescript.md    # Strict TS, noUncheckedIndexedAccess, Zod, ESM
 skills/                # On-demand workflows (invoked when relevant)
+  ├── forgejo-pr/      # PRs and issues on the Forgejo server with fj
   ├── git-workflow/    # Commit, branch, PR conventions + recommended git config
+  ├── grilling/        # Stress-test a plan in rounds of questions (mattpocock/skills, MIT)
   ├── hetzner-deploy/  # VM provisioning, Caddy, Tailscale, backups, monitoring
   ├── podman/          # Quadlets, Containerfiles, rootless gotchas, auto-update
+  ├── repo-audit/      # Read-only ranked audit of a whole repo (from ponytail, MIT)
   ├── security-audit/  # Code, infra, container, supply chain audit checklist
   ├── sops/            # Editing SOPS-encrypted files without losing them
   └── ts-conventions/  # tsconfig (TS 7), patterns, Biome, Bun setup, modern APIs
