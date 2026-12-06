@@ -6,6 +6,7 @@
 - Flag any hardcoded credentials immediately
 - SSH is Tailscale-only — never suggest exposing port 22 publicly
 - Use least-privilege API tokens (scoped, not master keys)
+- New keys use post-quantum hybrids where every consumer supports them. For SOPS, use `age-keygen -pq` recipients (`age1pq1…`); every place the file is decrypted needs SOPS ≥ 3.12. For SSH and TLS, use ML-KEM key exchange. Don't create new X25519 age recipients or Ed25519 keys without asking
 - Validate and sanitize all external input (Zod at API boundaries)
 - Prefer read-only DB connections where writes aren't needed
 - Containers must run rootless with `NoNewPrivileges=true` and `DropCapability=ALL`

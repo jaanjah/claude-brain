@@ -26,6 +26,7 @@ Types:
 - **Never commit directly to main** — always feature branch
 - Branch from `origin/main` (`git fetch && git switch --no-track -c <branch> origin/main`, then `git push -u origin <branch>` on the first push), never from whatever happens to be checked out
 - Finish every branch in the same session: push it and open a PR. Jaan merges. A branch that is committed or deployed but not merged is unfinished work
+- Before opening a PR, run `/code-review` on the branch and fix the findings that hold up. On Forgejo repos, open the PR with `fj` (forgejo-pr skill)
 - Always check `git branch --show-current` before any edit
 - Branch names: `feat/desc`, `fix/desc`, `chore/desc`, `docs/desc`, `refactor/desc`
 - Always merge with `--merge` (merge commit). Never `--rebase`, never `--squash`. Granular Conventional Commits stay intact. Delete branch after merge.
