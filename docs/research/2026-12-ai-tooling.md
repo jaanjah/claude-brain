@@ -206,6 +206,30 @@ The broader risk is the skill supply chain. Snyk's February audit of 3,984 skill
 
 ## Conclusion
 
-The question has changed from "what should I install" to "what should I enforce, and what does each piece cost." Claude Code now reports each plugin's context cost (`/skill-doctor`, `claude plugin details`) and can run scored eval suites (`claude plugin eval`). So every plugin can be priced and dropped if it doesn't earn its place, and both vendors now tell you to delete instructions written for weaker models. Two kinds of tool still justify their cost: deterministic guardrails (sandbox, deny rules, `Stop` hooks, REVIEW.md) and anything that bridges vendors. Single-vendor orchestration and memory plugins mostly do not.
+The question has changed from "what should I install" to "what should I enforce, and what does each piece cost." Claude Code now reports each plugin's context cost (`/skill-doctor`, `claude plugin details`) and can run scored eval suites (`claude plugin eval`). So every plugin can be priced and dropped if it doesn't earn its place, and both vendors now tell you to delete instructions written for weaker models. Two kinds of tool still justify their cost: deterministic guardrails (sandbox, deny rules, hooks) and anything that bridges vendors. Single-vendor orchestration and memory plugins mostly do not.
 
 The skill layer is where the real portability is. The Agent Skills standard now sits under the Linux Foundation and works in 70+ agents. Plugins remain tied to one vendor while Anthropic stays out of Agent Plugins 1.0, and the subscription policies point the same way: a ChatGPT plan can legitimately power a self-built, locally run harness, while a Claude subscription cannot. So build your OpenAI harness on Codex's SDK or app-server, and reach Claude through the official binary or an API key, never a relay. Write your procedures once as plain SKILL.md files. One last caution: in this ecosystem a high star count reflects attention, not quality. Some of the most-starred repos are terms-violating relays, a leaked-code "museum exhibit," and a single CLAUDE.md file.
+
+## Follow-up, 6 December: what was adopted, and three corrections
+
+- **REVIEW.md doesn't apply here.** Only the managed Code Review service reads it: the GitHub app on Team and Enterprise plans. The local `/code-review` reads CLAUDE.md files and ignores REVIEW.md ([docs](https://code.claude.com/docs/en/code-review-customize.md)). Rules for reviews therefore go in CLAUDE.md, and `rules/git-workflow.md` now runs `/code-review` before every PR.
+- **ponytail: skip the plugin, vendor one skill.** A read of v5.3.3 at commit `ebd8654` found:
+  - Hooks on by default: SessionStart, SubagentStart and UserPromptSubmit.
+  - A "band" add-on that logs every task's first prompt, tokens and cost to a CSV under `~/.config/ponytail/`.
+  - About 1.6k tokens per session, plus about 700 per subagent.
+  - Open bugs: `git grep` using 20–40 GB of memory (#1416), and Code Mode being disabled (#1433).
+  - A direct conflict with superpowers' TDD rule ("one small test or an assert-based self-check").
+
+  The 45% saving counts output tokens only, in the author's own benchmark. Independent tests measured 10–34% lower cost, and their judges preferred output made without it: JetBrains, via [Capital & Compute](https://capitalandcompute.net/md/does-ponytail-cut-claude-code-costs.md), and [DocSpring](https://docspring.com/blog/posts/ponytail-vs-agents-md/). Only its read-only whole-repo audit fills a gap here: pr-review-toolkit reviews diffs and `security-audit` covers security only. That audit is now `skills/repo-audit`, without the rule that exempted `shortcut:` comments from findings.
+- **grill-me is a stub** that calls `grilling`. `skills/grilling` is vendored unchanged from `mattpocock/skills@f72828b`.
+- **SkillSpector v2.13.8** ran in static mode inside the sandbox. It isn't in nixpkgs, so it ran via `uvx --python <nix python3.13> skillspector scan <dir> --no-llm`, with only PyPI allowed through the proxy. Results: `repo-audit` scored 0/100 and `grilling` 8/100, both SAFE. The one grilling finding (EA2, "autonomous decision making") is its instruction to send sub-agents to look facts up.
+- **mcp-nixos dropped.** The CLI-first rule applies: `nix eval .#nixosConfigurations.<host>.options.<path>.description` answers from the nixpkgs this flake actually pins, which a search of the public index can't.
+- **ccusage** is in nixpkgs (20.0.48) and was added to the dev profile.
+- **Code comments:** [Clean Code vs. A Philosophy of Software Design](https://github.com/johnousterhout/aposd-vs-clean-code) end up agreeing on what to comment: what the code can't say, plus public API contracts. The reason for a change belongs in the commit ([Linux kernel](https://docs.kernel.org/process/submitting-patches.html), [Chris Beams](https://cbea.ms/git-commit/)).
+  - Comment noise is the most common trait of AI-written code (OX Security, via [InfoQ](https://www.infoq.com/news/2025/11/ai-code-technical-debt)).
+  - Comment count doesn't predict whether agent code passes, but accuracy does: correct comments raised pass rates 17%, and comments written for a different problem lowered them 21% ([EMNLP Findings](https://arxiv.org/abs/2609.09242)).
+  - Agents that read history do better: feeding `git blame` into a repair loop fixed more bugs ([HAFixAgent](https://arxiv.org/abs/2511.01047)).
+
+  The rule went into CLAUDE.md with no hook: it has exceptions, and Anthropic reserves hooks for rules that have none.
+- **Sandbox lesson:** deny globs such as `Read(./**/*.pem)` follow symlinks below the session's directory and mask the targets. In a session started from `$HOME`, that masked the system CA bundle and broke TLS in every sandboxed command (nixos-config#67).
+- **Post-quantum:** tracked in nixos-config#68. `rules/security.md` now asks for PQ hybrid keys for new secrets and connections.
