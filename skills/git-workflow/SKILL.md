@@ -174,18 +174,12 @@ git switch --no-track -c feat/my-feature origin/main
 git add <files>
 git commit -m "feat: add my feature"
 git push -u origin feat/my-feature
-gh pr create \
-  --title "feat: add my feature" \
-  --body "$(cat <<'EOF'
-## Summary
-- What changed and why
-
-## Test plan
-- [ ] How to verify
-EOF
-)" \
-  --assignee jaanjah
+# /code-review on the branch first; then write the body (## Summary,
+# ## Test plan) to a file with the Write tool
+gh pr create --title "feat: add my feature" --body-file <file> --assignee jaanjah
 ```
+
+Keep `gh` and `git push` in their plain form, run from inside the repo. The sandbox exclusions match only that form: `gh … --body "$(…)"` and `git -C <path> push` run sandboxed and fail. On the Forgejo server, use `fj` (see the forgejo-pr skill).
 
 PR titles **also follow conventional commits** — they become the merge/squash commit subject when squash is used.
 
